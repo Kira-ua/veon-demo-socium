@@ -1,0 +1,65 @@
+/* Hallmark · shape: street index · genre: modern-minimal · theme: custom · job: buy · idea: "Every Socium home is an address: a street while on sale, a number once built" · vibe: "flat blue plates on a real street"
+ * paper: #E6EEF6 · accent: #A23E26 (already built) · display: Geologica · body: Golos Text · hero: six real facades stand as one street above address plates · nav: anchors with phone · footer: open, same ground · imagery: client renders and photos · signature: a street of six real homes with blue address plates that gain house numbers once built
+ * axes: light/geometric-sans/cool · posture: committed (blue is the surface of the plates and the payment section) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, small source renders are never shown wider than 640 px without a check */
+/* Hallmark · waive 39b · buttons are 56px tall in tokens and concept, tap zones start at 44px · the call button is the one action of this site and is dialled mostly from phones */
+/* Hallmark · waive 44c · the visual is a full-width street of six homes under the head, plates end above the fold at 1280x800, 1366x768 and 1440x900 · the street stands under the text like a real street front, so it has no side-by-side axis */
+/* Hallmark · waive 24b · one 6px joint between the six facades, set in the approved concept · a narrow joint keeps six renders reading as one street */
+/* Hallmark · waive 11 · one image scale of 1.04 on the hero homes only, together with the arrow shift · concept effect 2 shows that a home is a link to its row */
+/* Client design tokens: design/concept.md and design/tokens.json are the source of truth. */
+:root {
+  --color-bg: #E6EEF6;
+  --color-surface: #FAFCFE;
+  --color-text: #0E2238;
+  --color-text-muted: #475A70;
+  --color-primary: #00438A;
+  --color-primary-hover: #00336B;
+  --color-on-primary: #FAFCFE;
+  --color-on-primary-muted: #C9DBF0;
+  --color-bar-track: #1D5CA3;
+  --color-accent: #A23E26;
+  --color-border: #B9C8D8;
+  --color-border-control: #6B7F95;
+  --color-focus: #00438A;
+  --color-focus-on-primary: #FAFCFE;
+  --color-logo: #0010D9;
+
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text", "Golos Fallback", system-ui, sans-serif;
+
+  --text-small: .9375rem;
+  --text-body: 1.0625rem;
+  --text-h3: 1.5rem;
+  --text-plate: 1.1875rem;
+  --text-h2: clamp(1.875rem, 1.2rem + 2.7vw, 3rem);
+  --text-h1: clamp(2.125rem, 1rem + 5.6vw, 4.125rem);
+  --text-figure: clamp(3.5rem, 2.2rem + 5.4vw, 6rem);
+  --text-figure-lg: clamp(6rem, 3.6rem + 9.6vw, 8.5rem);
+
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: 1rem;
+  --s-4: 1.5rem;
+  --s-5: 2.5rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 9rem;
+
+  --radius: 4px;
+  --header-h: 4.5rem;
+  --control-h: 3.5rem;
+  --tap: 2.75rem;
+  --container: 85rem;
+  --gutter: 1rem;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-ui: 200ms;
+  --dur-wipe: 450ms;
+  --dur-rise: 500ms;
+  --rise-step: 40ms;
+  --dur-bar: 500ms;
+  --dur-number: 400ms;
+}
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; --dur-rise: 700ms; --rise-step: 60ms; --dur-bar: 800ms; --dur-number: 500ms; }
+}

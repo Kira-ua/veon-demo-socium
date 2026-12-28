@@ -1,0 +1,34 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Logo from "./Logo.astro";
+import { email, phone, socials, soon } from "../data/home";
+const later = ["Хід будівництва", "Як ми будуємо", "Команда", "Новини", "Політика конфіденційності"];
+---
+<footer class="footer">
+  <div class="container footer__in">
+    <a class="footer__logo" href="#top"><Logo /></a>
+    <ul class="footer__contacts">
+      <li><a class="link" href={phone.href}>{phone.text}</a></li>
+      <li><a class="link" href={`mailto:${email}`}>{email}</a></li>
+    </ul>
+    <ul class="footer__social">
+      {socials.map((s) => <li><a class="link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <ul class="footer__later">
+      <li class="footer__company">Socium Developer, Івано-Франківськ</li>
+      {later.map((t) => <li><FutureLink note={soon}>{t}</FutureLink></li>)}
+    </ul>
+  </div>
+</footer>
+<div class="callbar" data-callbar data-rec="U-R003">
+  <a class="btn" href={phone.href}>Зателефонувати</a>
+  <a class="btn btn--line" href={`mailto:${email}`}>Написати</a>
+</div>
+<style>
+  .footer { padding-bottom: var(--s-5); }
+  .footer__in { display: grid; gap: var(--s-3) var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--color-border); }
+  .footer__company { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .footer__logo { justify-self: start; }
+  .footer__social, .footer__later { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  @media (min-width: 48rem) { .footer__in { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; column-gap: var(--s-6); } .footer__later { grid-column: 1 / -1; } .footer__social { justify-content: flex-end; } }
+</style>

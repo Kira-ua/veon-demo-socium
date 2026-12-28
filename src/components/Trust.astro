@@ -1,0 +1,94 @@
+---
+import { Picture } from "astro:assets";
+import { awards, built, img } from "../data/home";
+const plain = (s: string) => s.replace(/\u00a0/g, " ");
+const sizes: Record<string, string> = { elitnyi: "(max-width: 767px) 100vw, 58vw", molodizhnyi: "(max-width: 767px) 100vw, 41vw" };
+---
+<section id="trust" class="trust" data-rec="U-R011,U-R002,SEO-R006" aria-labelledby="trust-h">
+  <div class="container">
+    <h2 id="trust-h">П’ять комплексів введено в&nbsp;експлуатацію</h2>
+    <ul class="homes">
+      {built.map((b) => (
+        <li class={`home home--${b.id}`}>
+          <Picture src={img(`built-${b.id}`)} alt={`${plain(b.name)}, ${plain(b.street)}${b.number ? `, ${b.number}` : ""}${b.render ? ", візуалізація" : ""}`} formats={["avif", "webp"]} widths={[400, 720, 1080, 1400]} sizes={sizes[b.id] ?? "(max-width: 767px) 100vw, 33vw"} loading="lazy" quality={70} />
+          <div class="home__foot">
+            <p class="sign" data-reveal>
+              {b.number && <span class="sign__clip"><span class="sign__number">{b.number}</span></span>}
+              <span class="sign__street">{b.street}{b.note && <span class="sign__note">{b.note}</span>}</span>
+            </p>
+            <div class="home__text">
+              <h3>{b.name}</h3>
+              <p class="home__built">Введено в експлуатацію</p>
+              {b.render && <p class="home__render">На зображенні візуалізація</p>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="awards">
+      <Picture src={img("award-lun")} alt="Статуетка ЛУН Місто Awards 2026 з логотипом Socium" formats={["avif", "webp"]} widths={[400, 640, 900]} sizes="(max-width: 767px) 100vw, 33vw" loading="lazy" quality={72} />
+      <div>
+        <h3>Відзнаки, про які повідомляє компанія</h3>
+        <ul>
+          {awards.map((a) => <li><strong>{a.who}</strong><span>{a.what}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .trust { padding-block: var(--s-7); }
+  .homes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5) var(--s-4); margin-top: var(--s-5); }
+  .home { display: flex; flex-direction: column; }
+  .home :global(img) { width: 100%; aspect-ratio: var(--ratio, 4 / 3); object-fit: cover; }
+  .home__foot { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-start; }
+  .sign { display: flex; align-items: flex-end; gap: var(--s-3); max-width: 100%; padding: var(--s-3); background: var(--color-primary); color: var(--color-on-primary); }
+  .sign__clip { flex: none; display: block; overflow: hidden; }
+  .sign__number { display: block; font-family: var(--font-display); font-size: var(--text-figure); font-weight: 650; line-height: .95; letter-spacing: -.045em; }
+  .sign__street { max-width: none; font-family: var(--font-display); font-size: var(--text-plate); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  .sign__note { display: block; margin-top: var(--s-1); font-family: var(--font-body); font-size: var(--text-small); font-weight: 400; letter-spacing: 0; color: var(--color-on-primary-muted); }
+  .home--comfort-park .sign__street { max-width: none; font-size: var(--text-h3); }
+  .home__text { flex-basis: 100%; }
+  .home__text h3 { font-size: var(--text-plate); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+  .home__built { font-weight: 600; color: var(--color-accent); }
+  .home__render { font-size: var(--text-small); color: var(--color-text-muted); }
+
+  .awards { display: grid; gap: var(--s-4); margin-top: var(--s-6); }
+  .awards :global(img) { width: 100%; aspect-ratio: 9 / 10; object-fit: cover; }
+  .awards h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  .awards ul { margin-top: var(--s-4); }
+  .awards li { display: grid; gap: var(--s-1) var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--color-border); }
+  .awards li:last-child { border-bottom: 1px solid var(--color-border); }
+  .awards strong { font-weight: 600; }
+
+  @media (min-width: 48rem) {
+    .homes { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .home--elitnyi { grid-column: span 7; }
+    .home--molodizhnyi { grid-column: span 5; }
+    .home--parkovyi { grid-column: span 4; }
+    .home--zatyshnyi { grid-column: span 5; }
+    .home--comfort-park { grid-column: span 3; }
+    .home :global(img) { aspect-ratio: auto; height: clamp(15rem, 30vw, 27rem); }
+    .home--elitnyi :global(img), .home--molodizhnyi :global(img) { height: clamp(20rem, 41vw, 36.5rem); }
+    .awards { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; }
+  }
+  @media (max-width: 22.49rem) { .sign { gap: var(--s-2); } }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .sign { flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+    .home--comfort-park .sign__street { font-size: var(--text-plate); }
+  }
+  @media (min-width: 64rem) {
+    .trust { padding-block: var(--s-8); }
+    .homes { row-gap: var(--s-6); }
+    .home:nth-child(-n + 2) .home__text { flex-basis: auto; padding-top: var(--s-3); }
+    .sign { padding-inline: var(--s-4); }
+    .home--elitnyi .sign__number { font-size: var(--text-figure-lg); }
+    .awards { margin-top: var(--s-7); }
+    .awards li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); padding-block: var(--s-4); }
+  }
+  /* Effect 5: the house number slides into its plate, once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sign__number { transition: transform var(--dur-number) var(--ease-out); }
+    :global(.js [data-reveal]:not(.is-visible)) .sign__number { transform: translateY(105%); }
+  }
+</style>

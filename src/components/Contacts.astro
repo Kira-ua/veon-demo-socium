@@ -1,0 +1,58 @@
+---
+import { email, office, phone, points } from "../data/home";
+---
+<section id="contacts" class="contacts" aria-labelledby="contacts-h">
+  <div class="container">
+    <h2 id="contacts-h">Запитайте ціну вашої квартири</h2>
+    <div class="contacts__main">
+    <a class="contacts__phone" href={phone.href} aria-label={`Зателефонувати ${phone.text}`}>{phone.text}</a>
+    <p class="contacts__mail">або напишіть на <a class="link" href={`mailto:${email}`}>{email}</a></p>
+    </div>
+    <div class="places">
+      <div class="office">
+        <p class="office__role">{office.role}</p>
+        <h3>{office.place}</h3>
+        <p>{office.hours[0]}</p>
+        <a class="link" href={office.route} target="_blank" rel="noopener">Прокласти маршрут<span class="visually-hidden">: {office.place}, відкриється карта</span></a>
+      </div>
+      <ul class="points">
+        {points.map((p) => (
+          <li>
+            <h3>{p.place}</h3>
+            <p>{p.role}</p>
+            {p.hours.map((h) => <p class="points__hours">{h}</p>)}
+            {p.route && <a class="link" href={p.route} target="_blank" rel="noopener">Прокласти маршрут<span class="visually-hidden">: {p.place}, відкриється карта</span></a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .contacts { padding-block: var(--s-5) var(--s-7); }
+  .contacts__phone { display: block; width: fit-content; margin: var(--s-4) 0 0 -.04em; font-family: var(--font-display); font-size: clamp(2.375rem, 12.4vw, 7.5rem); font-weight: 650; line-height: 1.05; letter-spacing: -.05em; white-space: nowrap; color: var(--color-primary); text-decoration: none; }
+  .contacts__phone:hover { color: var(--color-primary-hover); text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .12em; }
+  .contacts__phone:active { transform: translateY(1px); }
+  .contacts__mail { margin-top: var(--s-2); }
+  .contacts__mail .link { overflow-wrap: anywhere; }
+  .places { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  h3 { line-height: 1.2; letter-spacing: -.02em; font-weight: 600; }
+  .office { padding: var(--s-4); background: var(--color-surface); }
+  .office h3 { margin-block: var(--s-2) var(--s-3); font-size: var(--text-h2); line-height: 1.1; color: var(--color-primary); }
+  .office .link { margin-top: var(--s-2); }
+  .points { display: grid; gap: var(--s-4); }
+  .points li { padding-top: var(--s-3); border-top: 1px solid var(--color-border-control); }
+  .points h3 { margin-bottom: var(--s-2); font-size: var(--text-plate); }
+  .points p { color: var(--color-text-muted); }
+  .points .points__hours { color: var(--color-text); }
+  @media (min-width: 64rem) and (max-width: 79.99rem) { .office h3 { font-size: 2.25rem; } }
+  @media (min-width: 40rem) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) {
+    .contacts { padding-block: 0 var(--s-8); }
+    .contacts__main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s-4); }
+    .places { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-4); }
+    .office { display: flex; flex-direction: column; align-items: flex-start; padding: var(--s-5); }
+    .office .link { margin-top: auto; }
+    .points { gap: var(--s-5) var(--s-4); }
+  }
+</style>

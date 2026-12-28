@@ -1,0 +1,55 @@
+---
+import { months, phone, projects } from "../data/home";
+const MAX = 31;
+const plans = projects.filter((p) => p.months !== null).sort((a, b) => (b.months ?? 0) - (a.months ?? 0));
+---
+<section id="payment" class="payment on-primary" data-rec="U-R006" aria-labelledby="payment-h">
+  <div class="container payment__in">
+    <h2 id="payment-h">Перший внесок від&nbsp;35%</h2>
+    <div class="payment__fee">
+      <p class="payment__figure" aria-hidden="true">35%</p>
+      <p>в усіх шести комплексах</p>
+      <a class="btn btn--light" href={phone.href}>Уточнити умови</a>
+    </div>
+    <div class="payment__terms" data-rec="GA-R003">
+      <h3>Скільки триває розтермінування</h3>
+      <ul data-reveal>
+        {plans.map((p, i) => (
+          <li>
+            <span class="payment__name">{p.name}</span>
+            <span class="payment__months">{months(p.months ?? 0)}</span>
+            <span class="bar" aria-hidden="true"><span style={`--n:${(p.months ?? 0) / MAX};--i:${i}`}></span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="payment__rest"><strong>Business Port:</strong> строк розтермінування уточнюйте у відділі продажу.</p>
+    </div>
+  </div>
+</section>
+<style>
+  .payment { padding-block: var(--s-7); background: var(--color-primary); color: var(--color-on-primary); }
+  .payment__in { display: grid; gap: var(--s-5); }
+  h2 { color: var(--color-on-primary); }
+  .payment__figure { margin-left: -.04em; font-family: var(--font-display); font-size: var(--text-figure-lg); font-weight: 650; line-height: .95; letter-spacing: -.05em; }
+  .payment__fee p + p { max-width: 20rem; margin-top: var(--s-2); }
+  .payment__fee .btn { margin-top: var(--s-4); }
+  h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+  ul { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); align-items: baseline; }
+  .payment__months { font-family: var(--font-display); font-weight: 600; }
+  .bar { grid-column: 1 / -1; height: var(--s-3); background: var(--color-bar-track); }
+  .bar span { display: block; width: calc(var(--n) * 100%); height: 100%; background: var(--color-on-primary); transform-origin: 0 50%; }
+  .payment__rest { margin-top: var(--s-4); color: var(--color-on-primary-muted); }
+  .payment__rest strong { color: var(--color-on-primary); font-weight: 600; }
+  @media (max-width: 47.99rem) { .payment__fee .btn { width: 100%; } .payment__fee { order: 1; } .payment__terms { order: 2; } }
+  @media (min-width: 64rem) {
+    .payment { padding-block: var(--s-7); }
+    .payment__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-5) var(--s-4); }
+    h2 { grid-column: 1 / -1; }
+  }
+  /* Effect 4: bars grow from zero, once. The numbers are visible at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bar span { transition: transform var(--dur-bar) var(--ease-out) calc(var(--i) * 80ms); }
+    :global(.js [data-reveal]:not(.is-visible)) .bar span { transform: scaleX(0); }
+  }
+</style>

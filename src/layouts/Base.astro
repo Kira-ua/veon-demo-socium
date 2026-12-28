@@ -1,0 +1,51 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import displayFont from "@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; }
+const { lang, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+// Absolute when SITE_URL is set for the build (link previews need a full address), otherwise a local path.
+const cover = Astro.site ? new URL(`${base}og-socium.jpg`, Astro.site).href : `${base}og-socium.jpg`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={cover} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Шість будинків Socium Developer з адресними табличками, візуалізації" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#E6EEF6" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2300438A' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23FAFCFE' d='M6 10h20v3H6zM6 18h13v3H6z'/%3E%3C/svg%3E" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+<style is:global>
+  /* Page shell: nothing may scroll sideways. clip, not hidden, keeps the sticky header working. */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

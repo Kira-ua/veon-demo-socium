@@ -1,0 +1,57 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { phone, soon } from "../data/home";
+const items = [["#projects", "Комплекси"], ["#payment", "Розтермінування"], ["#trust", "Про забудовника"], ["#contacts", "Контакти"]];
+---
+<header class="header" data-header>
+  <div class="container header__in">
+    <a class="header__logo" href="#top"><Logo /></a>
+    <nav id="menu" class="nav" aria-label="Головне меню">
+      <ul>
+        {items.map(([href, text]) => <li><a href={href}>{text}</a></li>)}
+        <li><FutureLink note={soon}>Хід будівництва</FutureLink></li>
+      </ul>
+    </nav>
+    <a class="header__phone" href={phone.href} aria-label={`Зателефонувати ${phone.text}`}><Icon name="phone" /><span>{phone.text}</span></a>
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>Меню</button>
+  </div>
+</header>
+<script src="../scripts/nav.ts"></script>
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); }
+  .header__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); min-height: var(--header-h); }
+  .header__logo { margin-right: auto; }
+  .nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  .nav { order: 1; flex-basis: 100%; }
+  .nav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; text-underline-offset: .5em; text-decoration-thickness: 2px; }
+  .nav a:hover, .nav a[aria-current] { color: var(--color-primary); text-decoration-line: underline; }
+  .nav a:active { color: var(--color-primary-hover); }
+  .nav :global(.future-link__note[aria-hidden="true"]) { top: 100%; bottom: auto; }
+  .header__phone { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-width: var(--tap); min-height: var(--tap); color: var(--color-primary); font-family: var(--font-display); font-size: var(--text-plate); font-weight: 600; letter-spacing: -.02em; text-decoration: none; }
+  .header__phone:hover { color: var(--color-primary-hover); text-decoration: underline; text-underline-offset: .3em; }
+  .header__phone:active { transform: translateY(1px); }
+  .header__toggle { display: none; min-height: var(--tap); padding: 0 var(--s-3); border: 2px solid var(--color-primary); border-radius: var(--radius); background: transparent; color: var(--color-primary); font-weight: 600; }
+  .header__toggle:hover { background: var(--color-surface); }
+  .header__toggle:active { transform: translateY(1px); }
+  @media (max-width: 47.99rem) {
+    .header__phone span { display: none; }
+    .header__phone { border-radius: var(--radius); background: var(--color-primary); color: var(--color-on-primary); }
+    .header__phone:hover { background: var(--color-primary-hover); color: var(--color-on-primary); }
+  }
+  @media (max-width: 22.5rem) { .header__in { gap: var(--s-2); } .header__toggle { padding-inline: var(--s-2); } }
+  @media (max-width: 74.99rem) {
+    :global(.js) .header__toggle { display: block; }
+    :global(.js) .nav { display: none; position: absolute; inset: 100% 0 auto; padding: var(--s-2) var(--gutter) var(--s-4); background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+    :global(.js) .is-open .nav { display: block; }
+    :global(.js) .nav ul { flex-direction: column; }
+    :global(.js) .nav a, :global(.js) .nav :global(.future-link) { min-height: var(--control-h); font-size: var(--text-h3); font-family: var(--font-display); }
+    :global(.js) .nav :global(.future-link__note) { font-family: var(--font-body); }
+    :global(html:not(.js)) .header { position: static; }
+  }
+  @media (min-width: 75rem) {
+    .nav { order: 0; flex-basis: auto; margin-right: var(--s-3); }
+    .nav ul { flex-wrap: nowrap; }
+  }
+</style>

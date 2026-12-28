@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Payment from "../components/Payment.astro";
+import Trust from "../components/Trust.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { email, profiles } from "../data/home";
+
+const title = "Квартири в Івано-Франківську від забудовника | Socium";
+const description = "Квартири в шести житлових комплексах Івано-Франківська: ціни від 47 200 грн/м², перший внесок від 35%. Відділ продажу Socium Developer: 097 0000 215.";
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Socium Developer",
+  telephone: "+380970000215",
+  email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Івасюка, 84", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+  sameAs: profiles,
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
+  <Header slot="header" />
+  <Hero />
+  <Projects />
+  <Payment />
+  <Trust />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

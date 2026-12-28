@@ -1,0 +1,176 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { alt, img, mailto, phone, projects, soon, uah } from "../data/home";
+const classes = ["Комфорт", "Комфорт плюс", "Бізнес"];
+const states = [["ready", "Готові квартири"], ["fresh", "Нові продажі"]];
+const caption = (p: (typeof projects)[number]) => `${p.name}, візуалізація`;
+---
+<section id="projects" class="projects" data-rec="U-R002,U-R004,U-R005,SEO-R006" aria-labelledby="projects-h">
+  <div class="container" data-projects>
+    <h2 id="projects-h">Порівняйте шість адрес за ціною</h2>
+    <div class="grid" data-grid>
+      <div class="stage">
+        <div class="stage__shots">
+          {projects.map((p, i) => (
+            <div class:list={["shot", i === 0 && "is-current"]} data-shot={p.id} aria-hidden={i === 0 ? undefined : "true"}>
+              <Picture src={img(`tall-${p.id}`)} alt={alt(p)} formats={["avif", "webp"]} widths={[380, 540, 735]} sizes="553px" loading="lazy" quality={76} />
+            </div>
+          ))}
+        </div>
+        <p class="stage__caption" data-caption aria-live="polite">{caption(projects[0])}</p>
+        <div class="stage__actions">
+          <a class="btn" href={phone.href}><Icon name="phone" />Зателефонувати</a>
+          <a class="btn btn--line" href={mailto(projects[0].name)} data-mail>Написати про цей ЖК</a>
+        </div>
+        <FutureLink note={soon}>Детальніше про ЖК</FutureLink>
+      </div>
+
+      <div class="panel">
+        <div class="tools">
+          <div class="tools__group" role="group" aria-labelledby="f-class">
+            <span id="f-class" class="tools__label">Клас</span>
+            <button type="button" class="chip" aria-pressed="true" data-filter="class" data-value=""><Icon name="check" />Усі</button>
+            {classes.map((c) => <button type="button" class="chip" aria-pressed="false" data-filter="class" data-value={c}><Icon name="check" />{c}</button>)}
+          </div>
+          <div class="tools__group" role="group" aria-labelledby="f-state">
+            <span id="f-state" class="tools__label">Готовність</span>
+            <button type="button" class="chip" aria-pressed="true" data-filter="state" data-value=""><Icon name="check" />Усі</button>
+            {states.map(([v, t]) => <button type="button" class="chip" aria-pressed="false" data-filter="state" data-value={v}><Icon name="check" />{t}</button>)}
+          </div>
+          <div class="tools__foot">
+            <p data-count aria-live="polite">Показано 6 з 6 комплексів</p>
+            <label>Сортувати
+              <select data-sort>
+                <option value="asc">спочатку дешевші</option>
+                <option value="desc">спочатку дорожчі</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="cols" aria-hidden="true"><span>Адреса</span><span>Ціна за м²</span><span>Готовність</span><span>Розтермінування</span></div>
+        <ul class="rows" data-list>
+          {projects.map((p, i) => (
+            <li id={`zk-${p.id}`} class:list={["row", i === 0 && "is-selected"]} data-row={p.id} data-class={p.className} data-state={[p.ready && "ready", p.fresh && "fresh"].filter(Boolean).join(" ")} data-price={p.price} data-caption={caption(p)} data-mail={mailto(p.name)}>
+              <button type="button" class="row__select" data-select aria-pressed={i === 0 ? "true" : "false"} aria-label={`Показати ${p.name.replace("\u00a0", " ")}`}></button>
+              <div class="row__shot"><Picture src={img(`wide-${p.id}`)} alt={alt(p)} formats={["avif", "webp"]} widths={[435, 720, 1080]} sizes="(max-width: 639px) 100vw, 280px" loading="lazy" quality={74} /></div>
+              <div class="row__head">
+                <h3><span class="row__street">{p.street}</span> <span class="row__name">{p.name}</span></h3>
+                <p class="row__class">{p.className}{p.className === "Комфорт плюс" ? "" : "-клас"}</p>
+              </div>
+              <dl class="row__data">
+                <div class="price"><dt>Ціна за м²</dt><dd>від {uah(p.price)} <span>грн</span></dd></div>
+                <div><dt>Готовність</dt><dd>{p.status.map((s) => <span class:list={["status", s === "Готові квартири" && "status--ready"]}>{s.split(/(2-\S+)/).map((x) => x.startsWith("2-") ? <span class="nb">{x}</span> : x)}</span>)}</dd></div>
+                <div><dt>Розтермінування</dt><dd><span class="term">{p.months ? `до ${p.months} міс.` : "строк уточнюйте"}</span><span class="fee">внесок від 35%</span></dd></div>
+              </dl>
+              <a class="btn btn--line row__call" href={phone.href}><Icon name="phone" />Зателефонувати<span class="visually-hidden"> щодо {p.name}</span></a>
+            </li>
+          ))}
+        </ul>
+        <p class="note">Вартість конкретної квартири уточнюйте у відділі продажу.</p>
+        <dl class="more">
+          <div><dt>Незабаром</dt><dd>ЖК&nbsp;BRAVE, вул.&nbsp;Галицька</dd></div>
+          <div><dt>Інші приміщення</dt><dd><FutureLink note={soon}>Комерційні</FutureLink><FutureLink note={soon}>Гаражні</FutureLink><FutureLink note={soon}>Котеджі Four House</FutureLink><a class="link" href={phone.href}>Зателефонувати<span class="visually-hidden"> щодо інших приміщень</span></a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/projects.ts"></script>
+<style>
+  .projects { padding-block: var(--s-4) var(--s-7); }
+  .grid { margin-top: var(--s-5); scroll-margin-top: calc(var(--header-h) + var(--s-3)); }
+  .stage { display: none; }
+
+  .tools { display: none; gap: var(--s-3); margin-bottom: var(--s-4); }
+  :global(.js) .tools { display: grid; }
+  .tools__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .tools__label { flex-basis: 100%; font-weight: 600; }
+  .chip { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--tap); padding: 0 var(--s-3); border: 1px solid var(--color-border-control); border-radius: var(--radius); background: transparent; transition: background-color var(--dur-ui) var(--ease-out); }
+  .chip :global(svg) { display: none; }
+  .chip:hover { background: var(--color-surface); }
+  .chip:active { transform: translateY(1px); }
+  .chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .chip[aria-pressed="true"] :global(svg) { display: block; }
+  .tools__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); color: var(--color-text-muted); }
+  .tools__foot label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  select { min-height: var(--tap); padding: 0 var(--s-2); border: 1px solid var(--color-border-control); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); }
+  select:hover { border-color: var(--color-primary); }
+
+  .cols { display: none; }
+  .row { position: relative; display: grid; gap: var(--s-3); padding-bottom: var(--s-5); }
+  .row[hidden] { display: none; }
+  .row:focus-within { z-index: 1; }
+  .row__select { display: none; }
+  .row__shot { overflow: hidden; margin-inline: calc(-1 * var(--gutter)); }
+  .row__shot :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .row__street { display: block; font-size: var(--text-h3); font-weight: 650; line-height: 1.15; letter-spacing: -.025em; color: var(--color-primary); }
+  .row__name { display: block; margin-top: var(--s-1); font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; line-height: 1.4; }
+  .row__class { font-size: var(--text-small); color: var(--color-text-muted); }
+  .row__data > div { display: grid; grid-template-columns: clamp(7.75rem, 38%, 9.5rem) minmax(0, 1fr); gap: var(--s-2); align-items: baseline; padding-block: var(--s-2); border-top: 1px solid var(--color-border); }
+  dt { font-size: var(--text-small); color: var(--color-text-muted); }
+  .nb { white-space: nowrap; }
+  .price dd { font-family: var(--font-display); font-size: clamp(var(--text-plate), 6vw, var(--text-h3)); font-weight: 650; line-height: 1.15; letter-spacing: -.025em; white-space: nowrap; }
+  .price dd span { font-size: var(--text-small); letter-spacing: 0; }
+  .status, .term, .fee { display: block; line-height: 1.35; }
+  .status--ready { font-weight: 600; color: var(--color-accent); }
+  .term { font-weight: 600; }
+  .fee { font-size: var(--text-small); color: var(--color-text-muted); }
+  .note { color: var(--color-text-muted); }
+  .more { margin-top: var(--s-4); border-top: 1px solid var(--color-border); }
+  .more > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); min-height: var(--control-h); padding-block: var(--s-1); border-bottom: 1px solid var(--color-border); }
+  .more dt { flex: 0 0 9rem; }
+  .more dd { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+
+  @media (min-width: 40rem) and (max-width: 79.99rem) {
+    .row { grid-template-columns: 17.5rem minmax(0, 1fr); gap: var(--s-3) var(--s-4); }
+    .row__shot { grid-row: span 3; margin: 0; }
+    .row__shot :global(img) { height: 100%; aspect-ratio: auto; }
+    .row__shot :global(picture) { display: contents; }
+    .row__call { justify-self: start; }
+  }
+  @media (min-width: 80rem) {
+    .projects { padding-bottom: var(--s-8); }
+    .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-4); align-items: start; }
+    .stage { position: sticky; top: calc(var(--header-h) + var(--s-3)); display: block; }
+    .stage__shots { position: relative; overflow: hidden; aspect-ratio: 4 / 5; width: 100%; max-height: calc(100svh - 18.5rem); background: var(--color-primary); }
+    .shot { position: absolute; inset: 0; visibility: hidden; }
+    .shot.is-prev { visibility: visible; }
+    .shot.is-current { visibility: visible; z-index: 1; }
+    .shot :global(picture) { display: contents; }
+    .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    .stage__caption { margin-top: var(--s-2); font-size: var(--text-small); color: var(--color-text-muted); }
+    .stage__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin-top: var(--s-3); }
+    .stage__actions .btn { padding-inline: var(--s-2); }
+    .tools__label { flex: 0 0 6.5rem; }
+
+    .cols, .row { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.05fr); column-gap: var(--s-3); padding-inline: var(--s-3); }
+    .cols { padding-bottom: var(--s-2); font-size: var(--text-small); color: var(--color-text-muted); }
+    .row { align-items: center; min-height: 6rem; padding-block: var(--s-3); border-top: 1px solid var(--color-border); transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
+    .row:last-child { border-bottom: 1px solid var(--color-border); }
+    :global(.js) .row__select { display: block; position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; }
+    .row__shot { display: none; }
+    .row__data { display: contents; }
+    .row__data > div { display: block; padding: 0; border: 0; }
+    .row__data dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .row__call { grid-column: 1 / -1; justify-self: start; }
+    :global(.js) .row__call { display: none; }
+    .row:not(.is-selected):hover { background: var(--color-surface); }
+    .row.is-selected { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+    .is-selected .row__street, .is-selected .status--ready { color: var(--color-on-primary); }
+    .is-selected .row__class, .is-selected .fee { color: var(--color-on-primary-muted); }
+    :global(html:not(.js)) .is-selected .row__call { border-color: var(--color-on-primary); color: var(--color-on-primary); }
+    .note { margin-top: var(--s-3); }
+  }
+  @media (min-width: 80rem) and (max-width: 87.99rem) {
+    .cols, .row { grid-template-columns: minmax(0, 1fr) 8.25rem 8.5rem 8.25rem; }
+    .row__street, .price dd { font-size: var(--text-plate); }
+  }
+  /* Effect 3: the new picture opens left to right over the previous one. */
+  @media (min-width: 80rem) and (prefers-reduced-motion: no-preference) {
+    .is-prev ~ .shot.is-current, .shot.is-current:has(~ .is-prev) { animation: wipe var(--dur-wipe) var(--ease-out); }
+  }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+</style>
